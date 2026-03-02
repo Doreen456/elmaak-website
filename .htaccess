@@ -1,0 +1,45 @@
+# ============================
+# Basic and Security Settings
+# ============================
+
+# Disable directory browsing (prevents people from seeing your folder files)
+Options -Indexes
+
+# Set the default homepage file
+DirectoryIndex index.html
+
+# Custom 404 error page
+ErrorDocument 404 /404.html
+
+# ============================
+# Protect Sensitive Files
+# ============================
+
+# Prevent access to the .htaccess file itself
+<Files .htaccess>
+  Order allow,deny
+  Deny from all
+</Files>
+
+# Prevent access to other hidden files (like .env, .git, etc.)
+<FilesMatch "^\.">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
+
+# ============================
+# Block Known Malicious Bots
+# ============================
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_USER_AGENT} ^.(wget|curl|libwww|httrack|nmap|nikto|sqlmap|fuzzer).$ [NC]
+RewriteRule .* - [F,L]
+</IfModule>
+
+# ============================
+# Enforce HTTPS (optional but recommended)
+# ============================
+# Uncomment the lines below if you have SSL enabled
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
